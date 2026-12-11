@@ -4,7 +4,7 @@
 #include "MemoryBoard.h"
 #include "MemoryConsoleUI.h"
 #include "Numerical_Game.h"
-#include "NumericalConsoleUI.h"
+
 
 int main() {
     int choice;
@@ -31,7 +31,7 @@ int main() {
             game.run();
         }
         else if (choice == 2) {
-            auto board = std::make_shared<NumericalBoard>();
+            auto board = std::make_shared<bgf::NumericalBoard>();
             auto ui = std::make_shared<bgf::NumericalConsoleUI>();
             auto players = ui->setup_players();
 
