@@ -1,4 +1,4 @@
-#include "NumericalConsoleUI.h"
+#include "Numerical_Game.h"
 #include <limits>
 
 namespace bgf {
