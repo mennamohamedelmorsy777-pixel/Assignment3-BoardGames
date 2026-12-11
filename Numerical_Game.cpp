@@ -146,9 +146,9 @@ NumericalConsoleUI::get_human_move(const Player<int>& player)
         return std::nullopt;
     }
 
-    if (number < 1  number > 9 
-        (oddPlayer && number % 2 == 0) ||
-        (!oddPlayer && number % 2 != 0))
+    if (number < 1 || number > 9 ||
+    (oddPlayer && number % 2 == 0) ||
+    (!oddPlayer && number % 2 != 0))
     {
         return std::nullopt;
     }
