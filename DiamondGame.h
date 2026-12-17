@@ -27,11 +27,11 @@ public:
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
  };
    
-class DiamondGamePlayer : public Player<char> {
-public:
-    DiamondGamePlayer(std::string name, char symbol);
-    std::optional<Move<char>> choose_move() override;
-};
+// class DiamondGamePlayer : public Player<char> {
+// public:
+//     DiamondGamePlayer(std::string name, char symbol);
+//     std::optional<Move<char>> choose_move() override;
+// };
 
 class DiamondGameUI : public ConsoleUI<char> {
 public:

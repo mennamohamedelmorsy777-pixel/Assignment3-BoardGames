@@ -199,4 +199,24 @@ DiamondGamePlayer::DiamondGamePlayer(std::string name, char symbol, bool smart_a
 
 
 
+
+
+    //m
+    DiamondGameUI::DiamondGameUI(int width)
+        : ConsoleUI<char>(width) {}
+
+    std::optional<Move<char>> DiamondGameUI::get_human_move(const Player<char>& player) {
+        int x, y;
+        std::cout << "\n" << player.get_name() << " (" << player.get_symbol()
+                  << "), enter x and y (0 to 4): ";
+
+        while (!(std::cin >> x >> y) || x < 0 || x > 4 || y < 0 || y > 4) {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            std::cout << "Invalid input. Enter two numbers between 0 and 4: ";
+        }
+
+        return Move<char>(x, y, player.get_symbol());
+    }
+
 }
