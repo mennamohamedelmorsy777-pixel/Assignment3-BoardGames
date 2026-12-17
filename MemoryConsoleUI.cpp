@@ -1,32 +1,67 @@
 #include "MemoryConsoleUI.h"
 #include <limits>
 
-namespace bgf {
+namespace bgf
+{
 
-std::array<std::shared_ptr<Player<char>>, 2> MemoryConsoleUI::setup_players() {
-    const std::string name1 = prompt_player_name("Player 1 (X)");
-    const PlayerType type1 = prompt_player_type("Player 1 (X)");
-    auto p1 = std::make_shared<Player<char>>(name1, 'X', type1);
+   
+    std::array<std::shared_ptr<bgf::Player<char>>, 2>
+    MemoryConsoleUI::setup_players()
+    {
+        std::array<std::shared_ptr<bgf::Player<char>>, 2> players;
+        for (int i = 0; i < 2; i++)
+        {
+            char symbol = (i == 0) ? 'X' : 'O';
+            std::cout << "player" << (i + 1) << "(" << symbol << ")" << "\n";
+            std::cout << "1-Human\n";
+            std::cout << "2-Random\n";
 
-    const std::string name2 = prompt_player_name("Player 2 (O)");
-    const PlayerType type2 = prompt_player_type("Player 2 (O)");
-    auto p2 = std::make_shared<Player<char>>(name2, 'O', type2);
+            int choice;
 
-    return {p1, p2};
-}
+            while (true)
+            {
+                std::cout << "Choose Player Type: ";
 
-std::optional<Move<char>> MemoryConsoleUI::get_human_move(const Player<char>& player) {
-    display_message(player.get_name() + " (" + player.get_symbol() + ") - enter row and col: ");
+                if (std::cin >> choice && (choice == 1 || choice == 2))
+                {
+                    break;
+                }
 
-    int row = 0;
-    int col = 0;
-    if (!(std::cin >> row >> col)) {
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        return std::nullopt;
+                std::cout << "Invalid Choice! Please enter 1 or 2.\n";
+
+                std::cin.clear();
+                std::cin.ignore(
+                    std::numeric_limits<std::streamsize>::max(), '\n');
+            }
+
+            if (choice == 1)
+            {
+                std::string name = prompt_player_name("player");
+                players[i] = std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
+            }
+
+            else
+            {
+                players[i] = std::make_shared<bgf::RandomPlayer<char>>("Random player", symbol);
+            }
+        }
+        return players;
     }
 
-    return Move<char>(row, col, player.get_symbol());
-}
+    std::optional<Move<char>> MemoryConsoleUI::get_human_move(const Player<char> &player)
+    {
+        display_message(player.get_name() + " (" + player.get_symbol() + ") - enter row and col: ");
+
+        int row = 0;
+        int col = 0;
+        if (!(std::cin >> row >> col))
+        {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            return std::nullopt;
+        }
+
+        return Move<char>(row, col, player.get_symbol());
+    }
 
 }
